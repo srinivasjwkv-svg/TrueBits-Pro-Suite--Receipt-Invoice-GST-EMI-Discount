@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>TrueBits Pro Suite – 1 | Business Tools Pack (Protected)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        :root {
+            --color-bg: #f9fafb;
+            --color-surface: #ffffff;
+            --color-text: #111827;
+            --color-text-muted: #6b7280;
+            --color-primary: #2563eb;
+            --color-success: #22c55e;
+            --color-border: #e5e7eb;
+            --color-shadow: rgba(15, 23, 42, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #e5e7eb, #f9fafb 52%);
+            color: var(--color-text);
+        }
+
+        /* ACTIVATION/SECURITY SCREENS */
+        #activationScreen,
+        #expiredScreen,
+        #integrityScreen {
+            min-height: 100vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+        }
+
+        .security-card {
+            max-width: 440px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .security-title {
+            margin: 0 0 8px;
+            font-size: 1.25rem;
+            color: #1e40af;
+        }
+
+        .security-sub {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .security-card label {
+            font-size: 13px;
+            color: #374151;
+            margin-bottom: 4px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .security-card input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            background-color: #f9fafb;
+            border: 1px solid #d1d5db;
+            color: #111827;
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+        }
+
+        .security-card input[type="password"] {
+            letter-spacing: 0.25em;
+        }
+
+        .security-card input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background-color: #ffffff;
+        }
+
+        .btn-activate {
+            width: 100%;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-activate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-activate:active {
+            transform: translateY(0);
+        }
+
+        .error-text {
+            font-size: 0.8rem;
+            color: #dc2626;
+            margin-top: 8px;
+        }
+
+        .success-text {
+            font-size: 0.8rem;
+            color: #16a34a;
+            margin-top: 8px;
+        }
+
+        .muted-note {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 12px;
+            line-height: 1.5;
+        }
+
+        .owner-section {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 2px dashed #e5e7eb;
+        }
+
+        .owner-section-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+
+        /* LICENSE INFO MODAL */
+        .license-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .license-modal.active {
+            display: flex;
+        }
+
+        .license-modal .security-card {
+            max-width: 520px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #6b7280;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+
+        .modal-close:hover {
+            background: #f3f4f6;
+        }
+
+        .license-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 13px;
+        }
+
+        .license-row:last-child {
+            border-bottom: none;
+        }
+
+        .license-row strong {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .license-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .badge-active {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .badge-expiring {
+            background: rgba(251, 146, 60, 0.1);
+            color: #ea580c;
+            border: 1px solid rgba(251, 146, 60, 0.3);
+        }
+
+        .badge-expired {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* APP STYLES */
+        .app-shell {
+            max-width: 1240px;
+            margin: 20px auto 32px;
+            padding: 0 16px;
+            display: none;
+        }
+
+        .app-shell.active {
+            display: block;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .app-title {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .app-title h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .app-title span {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge-pro {
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            color: #111827;
+            background: #ffffff;
+        }
+
+        .badge-pro span.icon {
+            font-size: 13px;
+        }
+
+        .btn-license-info {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-license-info:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .nav-pill-row {
+            display: inline-flex;
+            background: #ffffff;
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+            box-shadow: 0 12px 40px rgba(15, 23, 42, 0.15);
+        }
+
+        .nav-tab {
+            border-radius: 999px;
+            border: none;
+            padding: 6px 14px;
+            font-size: 12px;
+            cursor: pointer;
+            background: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0.75;
+            white-space: nowrap;
+            color: #111827;
+        }
+
+        .nav-tab span.icon {
+            font-size: 14px;
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(to right, #2563eb, #22c55e);
+            color: #f9fafb;
+            opacity: 1;
+        }
+
+        .nav-tab:active {
+            transform: translateY(1px);
+        }
+
+        .tools-wrapper {
+            margin-top: 14px;
+        }
+
+        .tool-panel {
+            display: none;
+        }
+
+        .tool-panel.active {
+            display: block;
+        }
+
+        .tool-card {
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .tool-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tool-heading {
+            margin: 0 0 6px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tool-sub {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .mini-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            margin-left: 6px;
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin: 10px 0 6px;
+            color: #6b7280;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+
+        label {
+            font-size: 12px;
+            display: block;
+            margin-bottom: 2px;
+            color: #374151;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #111827;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 40px;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            border-radius: 999px;
+            border: none;
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #374151;
+        }
+
+        .btn-ghost:hover {
+            background: #f3f4f6;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .muted {
+            font-size: 11px;
+            margin-top: 6px;
+            color: #6b7280;
+        }
+
+        .preview-card {
+            border-radius: 12px;
+            padding: 12px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+        }
+
+        .x-small {
+            font-size: 11px;
+        }
+
+        /* Receipt styles */
+        .receipt {
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            padding: 16px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 1px dashed #e5e7eb;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+        }
+
+        .receipt-shop {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .receipt-sub {
+            font-size: 11px;
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .receipt-meta {
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .receipt-table th,
+        .receipt-table td {
+            padding: 4px 2px;
+        }
+
+        .receipt-table th {
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .receipt-table td.qty,
+        .receipt-table td.price,
+        .receipt-table td.total {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .receipt-summary {
+            margin-top: 6px;
+            border-top: 1px dashed #e5e7eb;
+            padding-top: 4px;
+            font-size: 11px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 2px 0;
+        }
+
+        .summary-row.total {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .receipt-footer {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 10px;
+            color: #6b7280;
+        }
+
+        .items-container,
+        .invoice-items-container {
+            margin-top: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 260px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .item-row,
+        .invoice-item-row {
+            background: #f9fafb;
+            border-radius: 8px;
+            padding: 6px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .item-row-header,
+        .invoice-item-row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .item-name-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        /* Invoice styles */
+        .invoice {
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            padding: 16px;
+            max-width: 520px;
+            margin: 0 auto;
+            font-size: 11px;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+        }
+
+        .invoice-shop {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .invoice-sub {
+            color: #6b7280;
+            margin-top: 2px;
+        }
+
+        .invoice-meta-block {
+            text-align: right;
+            font-size: 11px;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .invoice-table th,
+        .invoice-table td {
+            padding: 3px 2px;
+        }
+
+        .invoice-table th {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .invoice-table td {
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .invoice-table th,
+        .invoice-table td.num {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .invoice-summary {
+            margin-top: 6px;
+            border-top: 1px dashed #e5e7eb;
+            padding-top: 4px;
+        }
+
+        .invoice-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 2px 0;
+        }
+
+        .invoice-summary-row.total {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .amount-words {
+            margin-top: 6px;
+            font-size: 10px;
+            color: #6b7280;
+        }
+
+        .invoice-footer-note {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 10px;
+            color: #6b7280;
+        }
+
+        /* GST styles */
+        .gst-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .gst-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gst-tabs {
+            display: inline-flex;
+            background: #e5e7eb;
+            border-radius: 999px;
+            padding: 3px;
+            gap: 3px;
+            margin-bottom: 10px;
+        }
+
+        .gst-tab {
+            border: none;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            cursor: pointer;
+            background: transparent;
+            color: #4b5563;
+        }
+
+        .gst-tab.active {
+            background: #111827;
+            color: #f9fafb;
+        }
+
+        .gst-panel {
+            display: none;
+        }
+
+        .gst-panel.active {
+            display: block;
+        }
+
+        .gst-result-card {
+            background: #111827;
+            color: #f9fafb;
+            border-radius: 12px;
+            padding: 12px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .gst-result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .gst-result-item {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 10px;
+            padding: 8px;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+        }
+
+        .gst-label {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        .gst-value {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .gst-badge {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 2px 6px;
+            border-radius: 999px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .gst-note {
+            font-size: 11px;
+            color: #d1d5db;
+        }
+
+        /* Generic calculator result */
+        .calculator-result {
+            background: #111827;
+            color: #f9fafb;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin: 3px 0;
+        }
+
+        /* PRINT */
+        @media print {
+            body {
+                background: #ffffff !important;
+            }
+            .app-shell {
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+            .app-header,
+            .nav-tabs,
+            .tool-config {
+                display: none !important;
+            }
+            .tool-card {
+                box-shadow: none !important;
+                border-radius: 0;
+                background: #ffffff !important;
+                border: none !important;
+            }
+            .tool-grid,
+            .gst-layout {
+                grid-template-columns: 1fr;
+            }
+            .tool-panel {
+                display: none !important;
+            }
+            .tool-panel.active {
+                display: block !important;
+            }
+            .preview-card {
+                border: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ACTIVATION SCREEN -->
+<div id="activationScreen">
+    <div class="security-card">
+        <h2 class="security-title">🔐 TrueBits Pro Suite – Professional Activation</h2>
+        <p class="security-sub">Enter your activation details to unlock all business tools.</p>
+
+        <form id="activationForm">
+            <label for="userName">Full Name</label>
+            <input type="text" id="userName" placeholder="Your name" autocomplete="off" required />
+
+            <label for="userEmail">Email Address</label>
+            <input type="email" id="userEmail" placeholder="your@email.com" autocomplete="off" required />
+
+            <label for="userPhone">Phone Number</label>
+            <input type="tel" id="userPhone" placeholder="+91 XXXXXXXXXX" autocomplete="off" required />
+
+            <label for="activationCode">Activation Code (16 digits)</label>
+            <input type="password" id="activationCode" placeholder="••••-••••-••••-••••" maxlength="20" autocomplete="off" required />
+
+            <button type="submit" class="btn-activate">🔓 Activate License</button>
+            
+            <div id="activationError" class="error-text"></div>
+            <p class="muted-note">
+                ✓ One-time activation · Valid for 1 year from activation date · Device-bound license
+            </p>
+        </form>
+    </div>
+</div>
+
+<!-- EXPIRED SCREEN -->
+<div id="expiredScreen">
+    <div class="security-card">
+        <h2 class="security-title">⏰ Subscription Expired</h2>
+        <p class="security-sub">Your TrueBits Pro Suite license has expired. Please renew to continue.</p>
+
+        <div class="license-row" style="border:none; padding:12px; background:#fef2f2; border-radius:8px; margin:12px 0;">
+            <span>License expires on:</span>
+            <strong id="expiredDate" style="color:#dc2626;">–</strong>
+        </div>
+
+        <p class="muted-note">
+            📞 <strong>Call: +91 9036301914</strong> to renew your subscription
+            <br />💬 WhatsApp: +91 9036301914
+        </p>
+
+        <div class="owner-section">
+            <div class="owner-section-title">🔐 Owner Access – Instant Renewal</div>
+            <form id="ownerRenewForm">
+                <label for="ownerPassword">Owner Password</label>
+                <input type="password" id="ownerPassword" placeholder="••••••••" autocomplete="off" />
+                <p class="muted-note">Owner can extend subscription by 1 year instantly.</p>
+
+                <button type="submit" class="btn-activate">✅ Renew for 1 Year</button>
+                <div id="ownerError" class="error-text"></div>
+                <div id="ownerInfo" class="success-text"></div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- INTEGRITY SCREEN -->
+<div id="integrityScreen">
+    <div class="security-card">
+        <h2 class="security-title">🚨 Security Alert – Integrity Error</h2>
+        <p class="security-sub">This copy of TrueBits Pro Suite appears to have been modified or tampered.</p>
+        <p class="muted-note">
+            ⚠️ For security reasons, the application is locked.
+            <br /><br />
+            📞 Please contact: <strong>+91 9036301914</strong>
+            <br />💬 WhatsApp: +91 9036301914
+            <br /><br />
+            Request a fresh, verified copy of the software.
+        </p>
+    </div>
+</div>
+
+<!-- LICENSE INFO MODAL -->
+<div id="licenseModal" class="license-modal">
+    <div class="security-card">
+        <div class="modal-header">
+            <h2 style="font-size: 18px; margin: 0;">📋 License Information</h2>
+            <button class="modal-close" onclick="closeLicenseModal()">✕</button>
+        </div>
+
+        <div class="license-row">
+            <span>Status:</span>
+            <span id="licenseStatus" class="license-badge badge-active">🟢 Active</span>
+        </div>
+
+        <div class="license-row">
+            <span>User:</span>
+            <strong id="licenseUser">–</strong>
+        </div>
+
+        <div class="license-row">
+            <span>Email:</span>
+            <strong id="licenseEmail">–</strong>
+        </div>
+
+        <div class="license-row">
+            <span>Phone:</span>
+            <strong id="licensePhone">–</strong>
+        </div>
+
+        <div class="license-row">
+            <span>Activated On:</span>
+            <strong id="licenseActivated">–</strong>
+        </div>
+
+        <div class="license-row">
+            <span>Expires On:</span>
+            <strong id="licenseExpires">–</strong>
+        </div>
+
+        <div class="license-row">
+            <span>Days Remaining:</span>
+            <strong id="licenseDaysRemaining" style="color: #ea580c;">–</strong>
+        </div>
+
+        <div class="license-row">
+            <span>Device ID:</span>
+            <strong style="font-size: 10px; font-family: monospace;" id="licenseDeviceId">–</strong>
+        </div>
+
+        <button class="btn-activate" onclick="closeLicenseModal()" style="margin-top: 16px;">Close</button>
+    </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app-shell" id="appShell">
+    <header class="app-header">
+        <div class="app-title">
+            <h1>TrueBits Pro Suite – 1</h1>
+            <span>Business Tools Pack — Receipt, Invoice, GST, EMI & Discount</span>
+        </div>
+        <div class="header-right">
+            <span class="badge-pro">
+                <span class="icon">⚡</span>
+                Made by TrueBits Applications
+            </span>
+            <button class="btn-license-info" onclick="openLicenseModal()">📋 License Info</button>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <div class="nav-pill-row">
+            <button class="nav-tab active" data-tool-tab="receipt">
+                <span class="icon">📄</span> Receipt
+            </button>
+            <button class="nav-tab" data-tool-tab="invoice">
+                <span class="icon">🧾</span> Invoice
+            </button>
+            <button class="nav-tab" data-tool-tab="gst">
+                <span class="icon">🧮</span> GST
+            </button>
+            <button class="nav-tab" data-tool-tab="emi">
+                <span class="icon">💳</span> EMI
+            </button>
+            <button class="nav-tab" data-tool-tab="discount">
+                <span class="icon">💸</span> Discount
+            </button>
+        </div>
+    </nav>
+
+    <main class="tools-wrapper">
+        <!-- TOOL 1: RECEIPT -->
+        <section class="tool-panel active" data-tool="receipt">
+            <div class="tool-card">
+                <div class="tool-grid">
+                    <div class="tool-config">
+                        <h2 class="tool-heading">Smart Receipt Generator</h2>
+                        <p class="tool-sub">
+                            Fill shop + customer details, add items, then
+                            <strong>Print / Save as PDF</strong>.
+                            <span class="mini-badge">For retail & service receipts</span>
+                        </p>
+
+                        <div class="section-title">Shop Details</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Shop Name</label>
+                                <input id="shopName" type="text" value="TrueBits Computer Solutions" />
+                            </div>
+                            <div>
+                                <label>Phone / Contact</label>
+                                <input id="shopPhone" type="text" value="+91-98765 43210" />
+                            </div>
+                        </div>
+                        <div class="grid-2" style="margin-top:6px;">
+                            <div>
+                                <label>Address</label>
+                                <textarea id="shopAddress">12, Main Road, Bengaluru - 560001</textarea>
+                            </div>
+                            <div>
+                                <label>GSTIN / Reg. No.</label>
+                                <input id="shopGstin" type="text" placeholder="Optional" />
+                            </div>
+                        </div>
+
+                        <div class="section-title">Customer &amp; Bill</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Customer Name</label>
+                                <input id="custName" type="text" />
+                            </div>
+                            <div>
+                                <label>Bill No.</label>
+                                <input id="billNo" type="text" placeholder="Auto / Manual" />
+                            </div>
+                        </div>
+                        <div class="grid-2" style="margin-top:6px;">
+                            <div>
+                                <label>Date</label>
+                                <input id="billDate" type="date" />
+                            </div>
+                            <div>
+                                <label>Payment Mode</label>
+                                <select id="paymentMode">
+                                    <option>Cash</option>
+                                    <option>UPI</option>
+                                    <option>Card</option>
+                                    <option>Net Banking</option>
+                                    <option>Credit</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="section-title">Line Items</div>
+                        <div class="items-container" id="itemsContainer"></div>
+                        <div class="btn-row">
+                            <button class="btn btn-secondary" type="button" onclick="addReceiptItemRow()">
+                                + Add Item
+                            </button>
+                            <button class="btn btn-danger x-small" type="button" onclick="clearReceiptItems()">
+                                ✕ Clear Items
+                            </button>
+                        </div>
+
+                        <div class="section-title">Totals & Notes</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Tax % (GST)</label>
+                                <input id="taxPercent" type="number" value="18" />
+                            </div>
+                            <div>
+                                <label>Footer Note</label>
+                                <input id="footerNote" type="text" value="Thank you for your business!" />
+                            </div>
+                        </div>
+
+                        <div class="btn-row" style="margin-top:16px;">
+                            <button class="btn btn-primary" type="button" onclick="updateReceiptPreview()">
+                                🔄 Update Preview
+                            </button>
+                            <button class="btn btn-secondary" type="button" onclick="window.print()">
+                                🖨 Print / Save as PDF
+                            </button>
+                            <button class="btn btn-secondary x-small" type="button" onclick="quickReceiptSample()">
+                                ⚡ Load Sample Data
+                            </button>
+                        </div>
+                        <p class="muted">
+                            Tip: Save one copy customized per shop, and deliver as ready-made "Receipt Software".
+                        </p>
+                    </div>
+
+                    <div class="preview-card">
+                        <div class="section-title">Receipt Preview</div>
+                        <div id="receiptRoot" class="receipt"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOL 2: INVOICE -->
+        <section class="tool-panel" data-tool="invoice">
+            <div class="tool-card">
+                <div class="tool-grid">
+                    <div class="tool-config">
+                        <h2 class="tool-heading">GST Invoice Generator</h2>
+                        <p class="tool-sub">
+                            Create a simple GST invoice with item-wise GST and totals.
+                            <span class="mini-badge">For GST-registered businesses</span>
+                        </p>
+
+                        <div class="section-title">Seller Details</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Seller Name</label>
+                                <input id="invSellerName" type="text" value="TrueBits Computer Solutions" />
+                            </div>
+                            <div>
+                                <label>Seller GSTIN</label>
+                                <input id="invSellerGstin" type="text" value="29ABCDE1234F1Z5" />
+                            </div>
+                        </div>
+                        <div class="grid-2" style="margin-top:6px;">
+                            <div>
+                                <label>Address</label>
+                                <textarea id="invSellerAddress">12, Main Road, Bengaluru - 560001</textarea>
+                            </div>
+                            <div>
+                                <label>Place of Supply</label>
+                                <input id="invPlaceSupply" type="text" value="Karnataka" />
+                            </div>
+                        </div>
+
+                        <div class="section-title">Buyer Details</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Buyer Name</label>
+                                <input id="invBuyerName" type="text" />
+                            </div>
+                            <div>
+                                <label>Buyer GSTIN</label>
+                                <input id="invBuyerGstin" type="text" placeholder="Optional" />
+                            </div>
+                        </div>
+                        <div class="grid-2" style="margin-top:6px;">
+                            <div>
+                                <label>Billing Address</label>
+                                <textarea id="invBuyerAddress"></textarea>
+                            </div>
+                            <div>
+                                <label>Invoice Type</label>
+                                <select id="invType">
+                                    <option>Tax Invoice</option>
+                                    <option>Retail Invoice</option>
+                                    <option>Estimate / Quotation</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="section-title">Invoice Meta</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Invoice No.</label>
+                                <input id="invNumber" type="text" value="TB-INV-001" />
+                            </div>
+                            <div>
+                                <label>Invoice Date</label>
+                                <input id="invDate" type="date" />
+                            </div>
+                        </div>
+
+                        <div class="section-title">Items (with GST)</div>
+                        <div class="invoice-items-container" id="invoiceItemsContainer"></div>
+                        <div class="btn-row">
+                            <button class="btn btn-secondary" type="button" onclick="addInvoiceItemRow()">
+                                + Add Item
+                            </button>
+                            <button class="btn btn-danger x-small" type="button" onclick="clearInvoiceItems()">
+                                ✕ Clear Items
+                            </button>
+                        </div>
+
+                        <div class="section-title">Extra</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Transport / Other Charges (₹)</label>
+                                <input id="invOtherCharges" type="number" value="0" />
+                            </div>
+                            <div>
+                                <label>Footer Note</label>
+                                <input id="invFooterNote" type="text" value="Subject to Bengaluru jurisdiction." />
+                            </div>
+                        </div>
+
+                        <div class="btn-row" style="margin-top:16px;">
+                            <button class="btn btn-primary" type="button" onclick="updateInvoicePreview()">
+                                🔄 Update Preview
+                            </button>
+                            <button class="btn btn-secondary" type="button" onclick="window.print()">
+                                🖨 Print / Save as PDF
+                            </button>
+                            <button class="btn btn-secondary x-small" type="button" onclick="quickInvoiceSample()">
+                                ⚡ Load Sample Invoice
+                            </button>
+                        </div>
+                        <p class="muted">
+                            Note: This is a simple invoice layout. You can change labels/wordings directly in HTML for each client.
+                        </p>
+                    </div>
+
+                    <div class="preview-card">
+                        <div class="section-title">Invoice Preview</div>
+                        <div id="invoiceRoot" class="invoice"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOL 3: GST CALCULATOR -->
+        <section class="tool-panel" data-tool="gst">
+            <div class="tool-card">
+                <div class="gst-layout">
+                    <div class="tool-config">
+                        <h2 class="tool-heading">TrueBits GST Calculator</h2>
+                        <p class="tool-sub">
+                            Quick GST breakdown for any bill. Choose
+                            <strong>Simple</strong> or <strong>Advanced</strong> mode.
+                            <span class="mini-badge">Business Friendly</span>
+                        </p>
+
+                        <div class="gst-tabs">
+                            <button class="gst-tab active" data-gst-tab="simple">Simple</button>
+                            <button class="gst-tab" data-gst-tab="advanced">Advanced</button>
+                        </div>
+
+                        <!-- SIMPLE GST -->
+                        <div class="gst-panel active" data-gst-panel="simple">
+                            <div class="section-title">Simple GST Calculator</div>
+                            <div class="grid-2">
+                                <div>
+                                    <label>Amount (Taxable or Total)</label>
+                                    <input id="simpleAmount" type="number" placeholder="e.g. 1000" />
+                                </div>
+                                <div>
+                                    <label>GST %</label>
+                                    <input id="simpleRate" type="number" value="18" />
+                                </div>
+                            </div>
+                            <div style="margin-top:6px;">
+                                <label>Mode</label>
+                                <select id="simpleMode">
+                                    <option value="exclusive">Amount is before GST (Exclusive)</option>
+                                    <option value="inclusive">Amount is including GST (Inclusive)</option>
+                                </select>
+                            </div>
+
+                            <div class="btn-row">
+                                <button class="btn btn-primary" type="button" onclick="calculateSimpleGST()">
+                                    🔢 Calculate
+                                </button>
+                                <button class="btn btn-ghost" type="button" onclick="clearSimpleGST()">
+                                    ✕ Clear
+                                </button>
+                            </div>
+                            <p class="muted">
+                                Use <strong>Exclusive</strong> if amount is before GST, <strong>Inclusive</strong> if amount already has GST.
+                            </p>
+                        </div>
+
+                        <!-- ADVANCED GST -->
+                        <div class="gst-panel" data-gst-panel="advanced">
+                            <div class="section-title">Advanced GST Calculator</div>
+                            <div class="grid-2">
+                                <div>
+                                    <label>Taxable Value</label>
+                                    <input id="advTaxable" type="number" placeholder="e.g. 10000" />
+                                </div>
+                                <div>
+                                    <label>Discount (₹)</label>
+                                    <input id="advDiscount" type="number" value="0" />
+                                </div>
+                            </div>
+
+                            <div class="grid-2" style="margin-top:6px;">
+                                <div>
+                                    <label>Additional Charges (Freight, Packing, etc.)</label>
+                                    <input id="advOther" type="number" value="0" />
+                                </div>
+                                <div>
+                                    <label>Effective Taxable (auto)</label>
+                                    <input id="advEffectiveTaxable" type="text" readonly />
+                                </div>
+                            </div>
+
+                            <div class="section-title">GST Rates</div>
+                            <div class="grid-2">
+                                <div>
+                                    <label>CGST %</label>
+                                    <input id="advCGSTRate" type="number" value="9" />
+                                </div>
+                                <div>
+                                    <label>SGST %</label>
+                                    <input id="advSGSTRate" type="number" value="9" />
+                                </div>
+                            </div>
+                            <div style="margin-top:6px;">
+                                <label>IGST % (usually 0 for intra-state)</label>
+                                <input id="advIGSTRate" type="number" value="0" />
+                            </div>
+
+                            <div class="btn-row">
+                                <button class="btn btn-primary" type="button" onclick="calculateAdvancedGST()">
+                                    🔢 Calculate
+                                </button>
+                                <button class="btn btn-ghost" type="button" onclick="clearAdvancedGST()">
+                                    ✕ Clear
+                                </button>
+                            </div>
+                            <p class="muted">
+                                GST is calculated on <strong>Taxable Value - Discount + Other Charges</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- GST RESULT -->
+                    <div class="preview-card">
+                        <div class="section-title">GST Summary</div>
+                        <div class="gst-result-card">
+                            <div class="gst-badge" id="gstModeLabel">Simple Mode</div>
+                            <div class="gst-result-grid">
+                                <div class="gst-result-item">
+                                    <div class="gst-label">Taxable Value (₹)</div>
+                                    <div class="gst-value" id="gstTaxableDisplay">0.00</div>
+                                </div>
+                                <div class="gst-result-item">
+                                    <div class="gst-label">Total GST (₹)</div>
+                                    <div class="gst-value" id="gstTotalDisplay">0.00</div>
+                                </div>
+                                <div class="gst-result-item">
+                                    <div class="gst-label">Grand Total (₹)</div>
+                                    <div class="gst-value" id="gstGrandDisplay">0.00</div>
+                                </div>
+                                <div class="gst-result-item">
+                                    <div class="gst-label">Effective GST %</div>
+                                    <div class="gst-value" id="gstRateDisplay">0.00%</div>
+                                </div>
+                            </div>
+
+                            <div class="section-title" style="margin-top:10px;">Breakup</div>
+                            <div class="gst-result-grid">
+                                <div class="gst-result-item">
+                                    <div class="gst-label">CGST Amount (₹)</div>
+                                    <div class="gst-value" id="gstCGSTDisplay">0.00</div>
+                                </div>
+                                <div class="gst-result-item">
+                                    <div class="gst-label">SGST Amount (₹)</div>
+                                    <div class="gst-value" id="gstSGSTDisplay">0.00</div>
+                                </div>
+                                <div class="gst-result-item">
+                                    <div class="gst-label">IGST Amount (₹)</div>
+                                    <div class="gst-value" id="gstIGSTDisplay">0.00</div>
+                                </div>
+                                <div class="gst-result-item">
+                                    <div class="gst-label">Discount &amp; Other (₹)</div>
+                                    <div class="gst-value" id="gstAdjustDisplay">0.00</div>
+                                </div>
+                            </div>
+
+                            <div class="gst-note" id="gstNote">
+                                Enter values on the left and click <strong>Calculate</strong> to see the GST breakdown.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOL 4: EMI -->
+        <section class="tool-panel" data-tool="emi">
+            <div class="tool-card">
+                <div class="tool-grid">
+                    <div class="tool-config">
+                        <h2 class="tool-heading">Loan EMI Calculator</h2>
+                        <p class="tool-sub">
+                            Calculate monthly EMI, total interest and total payment for any loan.
+                            <span class="mini-badge">Finance, mobile & vehicle loans</span>
+                        </p>
+
+                        <div class="section-title">Loan Details</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Loan Amount (₹)</label>
+                                <input id="emiAmount" type="number" placeholder="e.g. 500000" />
+                            </div>
+                            <div>
+                                <label>Interest Rate (% per annum)</label>
+                                <input id="emiRate" type="number" placeholder="e.g. 12" />
+                            </div>
+                        </div>
+                        <div class="grid-2" style="margin-top:6px;">
+                            <div>
+                                <label>Tenure</label>
+                                <input id="emiTenure" type="number" placeholder="e.g. 60" />
+                            </div>
+                            <div>
+                                <label>Tenure Type</label>
+                                <select id="emiTenureType">
+                                    <option value="months">Months</option>
+                                    <option value="years">Years</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button class="btn btn-primary" type="button" onclick="calculateEMI()">
+                                🔢 Calculate EMI
+                            </button>
+                            <button class="btn btn-ghost" type="button" onclick="clearEMI()">
+                                ✕ Clear
+                            </button>
+                        </div>
+                        <p class="muted">
+                            EMI = Monthly instalment. Use these numbers directly in your Excel or billing sheets.
+                        </p>
+                    </div>
+
+                    <div class="preview-card">
+                        <div class="section-title">EMI Summary</div>
+                        <div class="calculator-result" id="emiResult">
+                            <div class="calc-row">
+                                <span>EMI (Monthly)</span>
+                                <strong id="emiMonthly">₹0.00</strong>
+                            </div>
+                            <div class="calc-row">
+                                <span>Total Payment</span>
+                                <strong id="emiTotalPayment">₹0.00</strong>
+                            </div>
+                            <div class="calc-row">
+                                <span>Total Interest</span>
+                                <strong id="emiTotalInterest">₹0.00</strong>
+                            </div>
+                            <div class="calc-row">
+                                <span>Tenure (Months)</span>
+                                <strong id="emiMonths">0</strong>
+                            </div>
+                            <p class="muted" id="emiNote">
+                                Enter loan details on the left and click <strong>Calculate EMI</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOL 5: DISCOUNT -->
+        <section class="tool-panel" data-tool="discount">
+            <div class="tool-card">
+                <div class="tool-grid">
+                    <div class="tool-config">
+                        <h2 class="tool-heading">Discount & Offer Calculator</h2>
+                        <p class="tool-sub">
+                            Quickly find discount amount and final price for sales / offers.
+                            <span class="mini-badge">Retail & festival offers</span>
+                        </p>
+
+                        <div class="section-title">Discount Details</div>
+                        <div class="grid-2">
+                            <div>
+                                <label>Original Price (₹)</label>
+                                <input id="discOriginal" type="number" placeholder="e.g. 1500" />
+                            </div>
+                            <div>
+                                <label>Discount %</label>
+                                <input id="discPercent" type="number" placeholder="e.g. 10" />
+                            </div>
+                        </div>
+
+                        <div class="btn-row">
+                            <button class="btn btn-primary" type="button" onclick="calculateDiscount()">
+                                🔢 Calculate Discount
+                            </button>
+                            <button class="btn btn-ghost" type="button" onclick="clearDiscount()">
+                                ✕ Clear
+                            </button>
+                        </div>
+                        <p class="muted">
+                            Use this during sales to quickly show customers how much they save.
+                        </p>
+                    </div>
+
+                    <div class="preview-card">
+                        <div class="section-title">Discount Summary</div>
+                        <div class="calculator-result">
+                            <div class="calc-row">
+                                <span>Original Price</span>
+                                <strong id="discOriginalOut">₹0.00</strong>
+                            </div>
+                            <div class="calc-row">
+                                <span>Discount Amount</span>
+                                <strong id="discAmountOut">₹0.00</strong>
+                            </div>
+                            <div class="calc-row">
+                                <span>Final Price</span>
+                                <strong id="discFinalOut">₹0.00</strong>
+                            </div>
+                            <div class="calc-row">
+                                <span>Discount %</span>
+                                <strong id="discPercentOut">0%</strong>
+                            </div>
+                            <p class="muted" id="discNote">
+                                Enter price and discount %, then click <strong>Calculate Discount</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    // ========== PROFESSIONAL LICENSING SYSTEM ==========
+    const ACTIVATION_CODE = "7922691122691179";
+    const OWNER_PASSWORD = "Neson@123";
+    const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+    const LICENSE_KEY = "tb_prosuite_license_v1";
+    const HASH_KEY = "tb_prosuite_hash_v1";
+    const DEVICE_ID_KEY = "tb_prosuite_device_v1";
+
+    const activationScreen = document.getElementById("activationScreen");
+    const expiredScreen = document.getElementById("expiredScreen");
+    const integrityScreen = document.getElementById("integrityScreen");
+    const appShell = document.getElementById("appShell");
+    const licenseModal = document.getElementById("licenseModal");
+
+    const activationForm = document.getElementById("activationForm");
+    const activationCodeInput = document.getElementById("activationCode");
+    const userNameInput = document.getElementById("userName");
+    const userEmailInput = document.getElementById("userEmail");
+    const userPhoneInput = document.getElementById("userPhone");
+    const activationError = document.getElementById("activationError");
+
+    const ownerRenewForm = document.getElementById("ownerRenewForm");
+    const ownerPasswordInput = document.getElementById("ownerPassword");
+    const ownerError = document.getElementById("ownerError");
+    const ownerInfo = document.getElementById("ownerInfo");
+
+    function showOnly(screenId) {
+        activationScreen.style.display = "none";
+        expiredScreen.style.display = "none";
+        integrityScreen.style.display = "none";
+        appShell.classList.remove("active");
+
+        if (screenId === "activation") activationScreen.style.display = "flex";
+        if (screenId === "expired") expiredScreen.style.display = "flex";
+        if (screenId === "integrity") integrityScreen.style.display = "flex";
+        if (screenId === "app") appShell.classList.add("active");
+    }
+
+    function simpleHash(str) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+    }
+
+    function generateDeviceFingerprint() {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        ctx.textBaseline = "top";
+        ctx.font = "14px Arial";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#f60";
+        ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = "#069";
+        ctx.fillText("TrueBits " + Date.now(), 2, 15);
+        ctx.fillStyle = "rgba(102, 204, 0, 0.7)";
+        ctx.fillText("TrueBits " + Date.now(), 4, 17);
+        const canvasHash = simpleHash(canvas.toDataURL());
+        const screenHash = simpleHash(window.screen.width + "x" + window.screen.height + window.navigator.language);
+        const tzHash = simpleHash(new Date().getTimezoneOffset().toString());
+        return simpleHash(canvasHash + screenHash + tzHash);
+    }
+
+    function getOrCreateDeviceId() {
+        let deviceId = localStorage.getItem(DEVICE_ID_KEY);
+        if (!deviceId) {
+            deviceId = generateDeviceFingerprint();
+            localStorage.setItem(DEVICE_ID_KEY, deviceId);
+        }
+        return deviceId;
+    }
+
+    function encodeLicense(obj) {
+        return btoa(JSON.stringify(obj));
+    }
+
+    function decodeLicense(str) {
+        try {
+            return JSON.parse(atob(str));
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function getLicense() {
+        const raw = localStorage.getItem(LICENSE_KEY);
+        if (!raw) return null;
+        const lic = decodeLicense(raw);
+        if (!lic || typeof lic.expiresOn !== "number" || typeof lic.activatedOn !== "number") {
+            localStorage.removeItem(LICENSE_KEY);
+            return null;
+        }
+        return lic;
+    }
+
+    function saveLicense(lic) {
+        localStorage.setItem(LICENSE_KEY, encodeLicense(lic));
+    }
+
+    function formatDate(ms) {
+        return new Date(ms).toLocaleDateString("en-IN", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    function getDaysRemaining(expiresOn) {
+        const now = Date.now();
+        const remaining = expiresOn - now;
+        const days = Math.ceil(remaining / (24 * 60 * 60 * 1000));
+        return Math.max(0, days);
+    }
+
+    function openLicenseModal() {
+        const lic = getLicense();
+        if (!lic) return;
+
+        const daysRemaining = getDaysRemaining(lic.expiresOn);
+        const statusEl = document.getElementById("licenseStatus");
+
+        if (daysRemaining <= 0) {
+            statusEl.className = "license-badge badge-expired";
+            statusEl.textContent = "🔴 Expired";
+        } else if (daysRemaining <= 30) {
+            statusEl.className = "license-badge badge-expiring";
+            statusEl.textContent = "🟡 Expiring Soon";
+        } else {
+            statusEl.className = "license-badge badge-active";
+            statusEl.textContent = "🟢 Active";
+        }
+
+        document.getElementById("licenseUser").textContent = lic.userName || "–";
+        document.getElementById("licenseEmail").textContent = lic.userEmail || "–";
+        document.getElementById("licensePhone").textContent = lic.userPhone || "–";
+        document.getElementById("licenseActivated").textContent = formatDate(lic.activatedOn);
+        document.getElementById("licenseExpires").textContent = formatDate(lic.expiresOn);
+        document.getElementById("licenseDaysRemaining").textContent = daysRemaining + " days";
+        document.getElementById("licenseDeviceId").textContent = lic.deviceId;
+
+        licenseModal.classList.add("active");
+    }
+
+    function closeLicenseModal() {
+        licenseModal.classList.remove("active");
+    }
+
+    function initIntegrityAndLicense() {
+        const currentHtml = document.documentElement.innerHTML;
+        const currentHash = simpleHash(currentHtml.replace(/\s+/g, " "));
+        const storedHash = localStorage.getItem(HASH_KEY);
+
+        if (!storedHash) {
+            localStorage.setItem(HASH_KEY, currentHash);
+        } else if (storedHash !== currentHash) {
+            localStorage.removeItem(LICENSE_KEY);
+            showOnly("integrity");
+            return;
+        }
+
+        const lic = getLicense();
+        if (!lic) {
+            showOnly("activation");
+            return;
+        }
+
+        if (Date.now() > lic.expiresOn) {
+            showOnly("expired");
+            const expiryDate = new Date(lic.expiresOn);
+            document.getElementById("expiredDate").textContent = expiryDate.toDateString();
+            ownerInfo.textContent = "Current licence expired on: " + expiryDate.toDateString();
+        } else {
+            showOnly("app");
+        }
+    }
+
+    activationForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        activationError.textContent = "";
+
+        const name = (userNameInput.value || "").trim();
+        const email = (userEmailInput.value || "").trim();
+        const phone = (userPhoneInput.value || "").trim();
+        const code = (activationCodeInput.value || "").trim().replace(/-/g, "");
+
+        if (!name || !email || !phone) {
+            activationError.textContent = "Please fill in all fields.";
+            return;
+        }
+
+        if (code !== ACTIVATION_CODE) {
+            activationError.textContent = "Invalid activation code. Please check and try again.";
+            return;
+        }
+
+        const now = Date.now();
+        const deviceId = getOrCreateDeviceId();
+        const lic = {
+            activatedOn: now,
+            expiresOn: now + ONE_YEAR_MS,
+            userName: name,
+            userEmail: email,
+            userPhone: phone,
+            deviceId: deviceId
+        };
+
+        saveLicense(lic);
+        userNameInput.value = "";
+        userEmailInput.value = "";
+        userPhoneInput.value = "";
+        activationCodeInput.value = "";
+        showOnly("app");
+    });
+
+    ownerRenewForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        ownerError.textContent = "";
+        ownerInfo.textContent = "";
+
+        const pw = (ownerPasswordInput.value || "").trim();
+        if (pw !== OWNER_PASSWORD) {
+            ownerError.textContent = "Incorrect owner password.";
+            return;
+        }
+
+        const currentLic = getLicense();
+        if (!currentLic) {
+            ownerError.textContent = "No active license found.";
+            return;
+        }
+
+        const now = Date.now();
+        const newLic = {
+            ...currentLic,
+            activatedOn: now,
+            expiresOn: now + ONE_YEAR_MS
+        };
+
+        saveLicense(newLic);
+        ownerPasswordInput.value = "";
+        ownerInfo.textContent = "✅ Subscription renewed until: " + formatDate(newLic.expiresOn);
+        setTimeout(() => {
+            showOnly("app");
+        }, 2000);
+    });
+
+    licenseModal.addEventListener("click", (e) => {
+        if (e.target === licenseModal) closeLicenseModal();
+    });
+
+    // ========== ORIGINAL BUSINESS TOOLS LOGIC (keeping your exact code) ==========
+    
+    // TAB SWITCHING
+    (function initTabs() {
+        const tabButtons = document.querySelectorAll(".nav-tab");
+        const panels = document.querySelectorAll(".tool-panel");
+
+        function activateTool(name) {
+            tabButtons.forEach(btn =>
+                btn.classList.toggle("active", btn.getAttribute("data-tool-tab") === name)
+            );
+            panels.forEach(panel =>
+                panel.classList.toggle("active", panel.getAttribute("data-tool") === name)
+            );
+        }
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                const tool = btn.getAttribute("data-tool-tab");
+                activateTool(tool);
+            });
+        });
+
+        activateTool("receipt");
+    })();
+
+    // SHARED HELPERS
+    function formatMoney(value) {
+        const num = isNaN(value) || value === "" ? 0 : Number(value);
+        return num.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function safeNumber(id) {
+        const v = document.getElementById(id).value;
+        const n = parseFloat(v);
+        return isNaN(n) ? 0 : n;
+    }
+
+    // ========== RECEIPT TOOL ==========
+    let receiptItemId = 0;
+
+    function addReceiptItemRow(defaults) {
+        const container = document.getElementById("itemsContainer");
+        const rowId = "rcpt-item-" + (++receiptItemId);
+
+        const nameVal = defaults && defaults.name ? defaults.name : "";
+        const qtyVal = defaults && defaults.qty ? defaults.qty : "";
+        const priceVal = defaults && defaults.price ? defaults.price : "";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "item-row";
+        wrapper.dataset.itemId = rowId;
+
+        wrapper.innerHTML = `
+            <div class="item-row-header">
+                <span class="item-name-label">Item</span>
+                <button type="button" class="btn btn-danger x-small" onclick="removeReceiptItemRow('${rowId}')">
+                    ✕ Remove
+                </button>
+            </div>
+            <div>
+                <label>Description</label>
+                <input type="text" class="rcpt-item-name" value="${nameVal}" />
+            </div>
+            <div class="grid-3" style="margin-top:4px;">
+                <div>
+                    <label class="x-small">Qty</label>
+                    <input type="number" class="rcpt-item-qty" min="0" step="1" value="${qtyVal}" />
+                </div>
+                <div>
+                    <label class="x-small">Price</label>
+                    <input type="number" class="rcpt-item-price" min="0" step="0.01" value="${priceVal}" />
+                </div>
+                <div>
+                    <label class="x-small">Line Total</label>
+                    <input type="text" class="rcpt-item-line" readonly />
+                </div>
+            </div>
+        `;
+        container.appendChild(wrapper);
+        attachReceiptItemEvents(wrapper);
+        updateReceiptPreview();
+    }
+
+    function attachReceiptItemEvents(wrapper) {
+        wrapper.querySelector(".rcpt-item-name").addEventListener("input", updateReceiptPreview);
+        wrapper.querySelector(".rcpt-item-qty").addEventListener("input", updateReceiptPreview);
+        wrapper.querySelector(".rcpt-item-price").addEventListener("input", updateReceiptPreview);
+    }
+
+    function removeReceiptItemRow(id) {
+        const container = document.getElementById("itemsContainer");
+        const row = [...container.children].find(el => el.dataset.itemId === id);
+        if (row) {
+            container.removeChild(row);
+            updateReceiptPreview();
+        }
+    }
+
+    function clearReceiptItems() {
+        if (!confirm("Clear all receipt items?")) return;
+        document.getElementById("itemsContainer").innerHTML = "";
+        updateReceiptPreview();
+    }
+
+    function getDateDisplay(inputId) {
+        const input = document.getElementById(inputId).value;
+        if (!input) {
+            const today = new Date();
+            return today.toLocaleDateString("en-GB");
+        }
+        const d = new Date(input);
+        if (isNaN(d.getTime())) return input;
+        return d.toLocaleDateString("en-GB");
+    }
+
+    function updateReceiptPreview() {
+        const shopName = document.getElementById("shopName").value || "Your Shop Name";
+        const shopPhone = document.getElementById("shopPhone").value;
+        const shopAddress = document.getElementById("shopAddress").value;
+        const shopGstin = document.getElementById("shopGstin").value;
+
+        const custName = document.getElementById("custName").value;
+        const billNo = document.getElementById("billNo").value || "(Auto)";
+        const dateDisplay = getDateDisplay("billDate");
+        const paymentMode = document.getElementById("paymentMode").value;
+        const taxPercent = parseFloat(document.getElementById("taxPercent").value) || 0;
+        const footerNote = document.getElementById("footerNote").value;
+
+        const container = document.getElementById("itemsContainer");
+        const rows = [...container.children];
+
+        let itemsHtml = "";
+        let subTotal = 0;
+
+        rows.forEach(row => {
+            const name = row.querySelector(".rcpt-item-name").value || "";
+            const qty = parseFloat(row.querySelector(".rcpt-item-qty").value) || 0;
+            const price = parseFloat(row.querySelector(".rcpt-item-price").value) || 0;
+            const lineTotal = qty * price;
+            subTotal += lineTotal;
+            row.querySelector(".rcpt-item-line").value = formatMoney(lineTotal);
+
+            if (!name && lineTotal === 0) return;
+
+            itemsHtml += `
+                <tr>
+                    <td>${name}</td>
+                    <td class="qty">${qty || ""}</td>
+                    <td class="price">${price ? formatMoney(price) : ""}</td>
+                    <td class="total">${lineTotal ? formatMoney(lineTotal) : ""}</td>
+                </tr>
+            `;
+        });
+
+        const taxAmount = (subTotal * taxPercent) / 100;
+        const grandTotal = subTotal + taxAmount;
+
+        const receiptHtml = `
+            <div class="receipt-header">
+                <div class="receipt-shop">${shopName}</div>
+                <div class="receipt-sub">
+                    ${shopAddress ? shopAddress.replace(/\\n/g, "<br>") + "<br>" : ""}
+                    ${shopPhone ? "Ph: " + shopPhone : ""}
+                    ${shopGstin ? "<br>GSTIN: " + shopGstin : ""}
+                </div>
+            </div>
+            <div class="receipt-meta">
+                <div>
+                    <div><strong>Bill No:</strong> ${billNo}</div>
+                    ${custName ? `<div><strong>To:</strong> ${custName}</div>` : ""}
+                </div>
+                <div style="text-align:right;">
+                    <div><strong>Date:</strong> ${dateDisplay}</div>
+                    <div><strong>Mode:</strong> ${paymentMode}</div>
+                </div>
+            </div>
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th style="width:55%;">Item</th>
+                        <th style="width:10%;text-align:right;">Qty</th>
+                        <th style="width:15%;text-align:right;">Price</th>
+                        <th style="width:20%;text-align:right;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${itemsHtml || `<tr><td colspan="4" style="text-align:center;color:#9ca3af;">No items added</td></tr>`}
+                </tbody>
+            </table>
+            <div class="receipt-summary">
+                <div class="summary-row">
+                    <span>Sub Total</span>
+                    <span>${formatMoney(subTotal)}</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (${taxPercent.toFixed(2)}%)</span>
+                    <span>${formatMoney(taxAmount)}</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Grand Total</span>
+                    <span>${formatMoney(grandTotal)}</span>
+                </div>
+            </div>
+            <div class="receipt-footer">
+                ${footerNote || "Thank you, visit again!"}
+            </div>
+        `;
+        document.getElementById("receiptRoot").innerHTML = receiptHtml;
+    }
+
+    function quickReceiptSample() {
+        document.getElementById("shopName").value = "TrueBits Digital Store";
+        document.getElementById("shopPhone").value = "+91-98765 43210";
+        document.getElementById("shopAddress").value = "1st Floor, Tech Plaza,\\nBengaluru - 560001";
+        document.getElementById("shopGstin").value = "29ABCDE1234F1Z5";
+        document.getElementById("custName").value = "Demo Customer";
+        document.getElementById("billNo").value = "TB-REC-001";
+        document.getElementById("paymentMode").value = "UPI";
+        document.getElementById("taxPercent").value = "18";
+        document.getElementById("footerNote").value = "Goods once sold will not be taken back.";
+
+        const today = new Date().toISOString().slice(0,10);
+        document.getElementById("billDate").value = today;
+
+        const container = document.getElementById("itemsContainer");
+        container.innerHTML = "";
+        addReceiptItemRow({ name: "Wireless Keyboard", qty: 1, price: 1499 });
+        addReceiptItemRow({ name: "USB Mouse", qty: 2, price: 399 });
+        addReceiptItemRow({ name: "HDMI Cable 1.5m", qty: 1, price: 299 });
+
+        updateReceiptPreview();
+    }
+
+    // ========== INVOICE TOOL ==========
+    let invoiceItemId = 0;
+
+    function addInvoiceItemRow(defaults) {
+        const container = document.getElementById("invoiceItemsContainer");
+        const rowId = "inv-item-" + (++invoiceItemId);
+
+        const nameVal = defaults && defaults.name ? defaults.name : "";
+        const hsnVal = defaults && defaults.hsn ? defaults.hsn : "";
+        const qtyVal = defaults && defaults.qty ? defaults.qty : "";
+        const rateVal = defaults && defaults.rate ? defaults.rate : "";
+        const gstVal = defaults && defaults.gst ? defaults.gst : "18";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "invoice-item-row";
+        wrapper.dataset.itemId = rowId;
+
+        wrapper.innerHTML = `
+            <div class="invoice-item-row-header">
+                <span class="item-name-label">Item</span>
+                <button type="button" class="btn btn-danger x-small" onclick="removeInvoiceItemRow('${rowId}')">
+                    ✕ Remove
+                </button>
+            </div>
+            <div>
+                <label>Description</label>
+                <input type="text" class="inv-item-name" value="${nameVal}" />
+            </div>
+            <div class="grid-3" style="margin-top:4px;">
+                <div>
+                    <label class="x-small">HSN / SAC</label>
+                    <input type="text" class="inv-item-hsn" value="${hsnVal}" />
+                </div>
+                <div>
+                    <label class="x-small">Qty</label>
+                    <input type="number" class="inv-item-qty" min="0" step="1" value="${qtyVal}" />
+                </div>
+                <div>
+                    <label class="x-small">Rate</label>
+                    <input type="number" class="inv-item-rate" min="0" step="0.01" value="${rateVal}" />
+                </div>
+            </div>
+            <div class="grid-3" style="margin-top:4px;">
+                <div>
+                    <label class="x-small">GST %</label>
+                    <input type="number" class="inv-item-gst" min="0" step="0.1" value="${gstVal}" />
+                </div>
+                <div>
+                    <label class="x-small">GST Amt</label>
+                    <input type="text" class="inv-item-gst-amt" readonly />
+                </div>
+                <div>
+                    <label class="x-small">Line Total</label>
+                    <input type="text" class="inv-item-line" readonly />
+                </div>
+            </div>
+        `;
+        container.appendChild(wrapper);
+        attachInvoiceItemEvents(wrapper);
+        updateInvoicePreview();
+    }
+
+    function attachInvoiceItemEvents(wrapper) {
+        wrapper.querySelector(".inv-item-name").addEventListener("input", updateInvoicePreview);
+        wrapper.querySelector(".inv-item-hsn").addEventListener("input", updateInvoicePreview);
+        wrapper.querySelector(".inv-item-qty").addEventListener("input", updateInvoicePreview);
+        wrapper.querySelector(".inv-item-rate").addEventListener("input", updateInvoicePreview);
+        wrapper.querySelector(".inv-item-gst").addEventListener("input", updateInvoicePreview);
+    }
+
+    function removeInvoiceItemRow(id) {
+        const container = document.getElementById("invoiceItemsContainer");
+        const row = [...container.children].find(el => el.dataset.itemId === id);
+        if (row) {
+            container.removeChild(row);
+            updateInvoicePreview();
+        }
+    }
+
+    function clearInvoiceItems() {
+        if (!confirm("Clear all invoice items?")) return;
+        document.getElementById("invoiceItemsContainer").innerHTML = "";
+        updateInvoicePreview();
+    }
+
+    function numberToWordsIndian(num) {
+        num = Math.round(num);
+        if (num === 0) return "Zero";
+        const a = ["", "One ", "Two ", "Three ", "Four ", "Five ", "Six ", "Seven ", "Eight ", "Nine ", "Ten ",
+            "Eleven ", "Twelve ", "Thirteen ", "Fourteen ", "Fifteen ", "Sixteen ", "Seventeen ", "Eighteen ", "Nineteen "];
+        const b = ["", "", "Twenty ", "Thirty ", "Forty ", "Fifty ", "Sixty ", "Seventy ", "Eighty ", "Ninety "];
+
+        function twoDigits(n) {
+            if (n < 20) return a[n];
+            return b[Math.floor(n / 10)] + a[n % 10];
+        }
+
+        function threeDigits(n) {
+            let str = "";
+            if (n > 99) {
+                str += a[Math.floor(n / 100)] + "Hundred ";
+                n = n % 100;
+            }
+            if (n > 0) {
+                str += twoDigits(n);
+            }
+            return str;
+        }
+
+        let result = "";
+        const crore = Math.floor(num / 10000000);
+        num = num % 10000000;
+        const lakh = Math.floor(num / 100000);
+        num = num % 100000;
+        const thousand = Math.floor(num / 1000);
+        num = num % 1000;
+        const hundred = num;
+
+        if (crore) result += threeDigits(crore) + "Crore ";
+        if (lakh) result += threeDigits(lakh) + "Lakh ";
+        if (thousand) result += threeDigits(thousand) + "Thousand ";
+        if (hundred) result += threeDigits(hundred);
+
+        return result.trim();
+    }
+
+    function updateInvoicePreview() {
+        const sellerName = document.getElementById("invSellerName").value || "Seller Name";
+        const sellerGstin = document.getElementById("invSellerGstin").value;
+        const sellerAddress = document.getElementById("invSellerAddress").value;
+        const placeSupply = document.getElementById("invPlaceSupply").value;
+
+        const buyerName = document.getElementById("invBuyerName").value || "";
+        const buyerGstin = document.getElementById("invBuyerGstin").value;
+        const buyerAddress = document.getElementById("invBuyerAddress").value;
+
+        const invType = document.getElementById("invType").value;
+        const invNumber = document.getElementById("invNumber").value || "(Auto)";
+        const invDateDisplay = getDateDisplay("invDate");
+        const otherCharges = parseFloat(document.getElementById("invOtherCharges").value) || 0;
+        const footerNote = document.getElementById("invFooterNote").value || "";
+
+        const container = document.getElementById("invoiceItemsContainer");
+        const rows = [...container.children];
+
+        let bodyHtml = "";
+        let taxableTotal = 0;
+        let gstTotal = 0;
+
+        rows.forEach(row => {
+            const name = row.querySelector(".inv-item-name").value || "";
+            const hsn = row.querySelector(".inv-item-hsn").value || "";
+            const qty = parseFloat(row.querySelector(".inv-item-qty").value) || 0;
+            const rate = parseFloat(row.querySelector(".inv-item-rate").value) || 0;
+            const gstP = parseFloat(row.querySelector(".inv-item-gst").value) || 0;
+
+            const taxable = qty * rate;
+            const gstAmt = (taxable * gstP) / 100;
+            const lineTotal = taxable + gstAmt;
+
+            row.querySelector(".inv-item-gst-amt").value = formatMoney(gstAmt);
+            row.querySelector(".inv-item-line").value = formatMoney(lineTotal);
+
+            if (!name && taxable === 0 && gstAmt === 0) return;
+
+            taxableTotal += taxable;
+            gstTotal += gstAmt;
+
+            bodyHtml += `
+                <tr>
+                    <td>${name}</td>
+                    <td>${hsn}</td>
+                    <td class="num">${qty || ""}</td>
+                    <td class="num">${rate ? formatMoney(rate) : ""}</td>
+                    <td class="num">${gstP ? gstP.toFixed(2) + "%" : ""}</td>
+                    <td class="num">${gstAmt ? formatMoney(gstAmt) : ""}</td>
+                    <td class="num">${lineTotal ? formatMoney(lineTotal) : ""}</td>
+                </tr>
+            `;
+        });
+
+        const subTotal = taxableTotal;
+        const totalBeforeOther = subTotal + gstTotal;
+        const grandTotal = totalBeforeOther + otherCharges;
+        const amountWords = grandTotal > 0
+            ? "Rupees " + numberToWordsIndian(grandTotal) + " Only."
+            : "";
+
+        const invoiceHtml = `
+            <div class="invoice-header">
+                <div>
+                    <div class="invoice-shop">${sellerName}</div>
+                    <div class="invoice-sub">
+                        ${sellerAddress ? sellerAddress.replace(/\\n/g, "<br>") : ""}
+                        ${sellerGstin ? "<br><strong>GSTIN:</strong> " + sellerGstin : ""}
+                        ${placeSupply ? "<br><strong>Place of Supply:</strong> " + placeSupply : ""}
+                    </div>
+                </div>
+                <div class="invoice-meta-block">
+                    <div><strong>${invType}</strong></div>
+                    <div><strong>Invoice No:</strong> ${invNumber}</div>
+                    <div><strong>Invoice Date:</strong> ${invDateDisplay}</div>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; margin-bottom:6px;">
+                <div>
+                    <strong>Bill To:</strong><br>
+                    ${buyerName || "—"}<br>
+                    ${buyerAddress ? buyerAddress.replace(/\\n/g, "<br>") : ""}
+                    ${buyerGstin ? "<br><strong>GSTIN:</strong> " + buyerGstin : ""}
+                </div>
+                <div style="text-align:right;">
+                    <strong>Reverse Charge:</strong> No<br>
+                    <strong>State:</strong> ${placeSupply || "—"}
+                </div>
+            </div>
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th style="width:28%;text-align:left;">Description</th>
+                        <th style="width:10%;text-align:left;">HSN/SAC</th>
+                        <th style="width:8%;">Qty</th>
+                        <th style="width:12%;">Rate</th>
+                        <th style="width:8%;">GST%</th>
+                        <th style="width:12%;">GST Amt</th>
+                        <th style="width:14%;">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${bodyHtml || `<tr><td colspan="7" style="text-align:center;color:#9ca3af;">No items added</td></tr>`}
+                </tbody>
+            </table>
+            <div class="invoice-summary">
+                <div class="invoice-summary-row">
+                    <span>Taxable Value</span>
+                    <span>${formatMoney(taxableTotal)}</span>
+                </div>
+                <div class="invoice-summary-row">
+                    <span>Total GST</span>
+                    <span>${formatMoney(gstTotal)}</span>
+                </div>
+                <div class="invoice-summary-row">
+                    <span>Other Charges</span>
+                    <span>${formatMoney(otherCharges)}</span>
+                </div>
+                <div class="invoice-summary-row total">
+                    <span>Grand Total</span>
+                    <span>${formatMoney(grandTotal)}</span>
+                </div>
+            </div>
+            <div class="amount-words">
+                <strong>Amount in Words:</strong> ${amountWords || "—"}
+            </div>
+            <div class="invoice-footer-note">
+                ${footerNote || "This is a computer-generated invoice."}
+            </div>
+        `;
+        document.getElementById("invoiceRoot").innerHTML = invoiceHtml;
+    }
+
+    function quickInvoiceSample() {
+        document.getElementById("invSellerName").value = "TrueBits Computer Solutions";
+        document.getElementById("invSellerGstin").value = "29ABCDE1234F1Z5";
+        document.getElementById("invSellerAddress").value = "12, Tech Park, MG Road\\nBengaluru - 560001";
+        document.getElementById("invPlaceSupply").value = "Karnataka";
+
+        document.getElementById("invBuyerName").value = "ABC Enterprises";
+        document.getElementById("invBuyerGstin").value = "29XYZDE5678Q1Z3";
+        document.getElementById("invBuyerAddress").value = "45, Industrial Area\\nBengaluru - 560010";
+
+        document.getElementById("invType").value = "Tax Invoice";
+        document.getElementById("invNumber").value = "TB-INV-2025-001";
+        const today = new Date().toISOString().slice(0,10);
+        document.getElementById("invDate").value = today;
+
+        document.getElementById("invOtherCharges").value = "150";
+        document.getElementById("invFooterNote").value = "Thank you for your business.";
+
+        const container = document.getElementById("invoiceItemsContainer");
+        container.innerHTML = "";
+        addInvoiceItemRow({ name: "Desktop Computer i5", hsn: "8471", qty: 1, rate: 45000, gst: 18 });
+        addInvoiceItemRow({ name: "Laser Printer", hsn: "8443", qty: 1, rate: 12000, gst: 18 });
+        addInvoiceItemRow({ name: "Annual Maintenance", hsn: "9983", qty: 1, rate: 3000, gst: 18 });
+
+        updateInvoicePreview();
+    }
+
+    // ========== GST TOOL ==========
+    document.querySelectorAll(".gst-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const tab = btn.getAttribute("data-gst-tab");
+            document.querySelectorAll(".gst-tab").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            document.querySelectorAll(".gst-panel").forEach(panel =>
+                panel.classList.toggle("active", panel.getAttribute("data-gst-panel") === tab)
+            );
+            document.getElementById("gstModeLabel").textContent =
+                tab === "simple" ? "Simple Mode" : "Advanced Mode";
+            resetGSTDisplay();
+        });
+    });
+
+    function setGSTDisplay({
+        taxable = 0,
+        totalGST = 0,
+        grandTotal = 0,
+        effRate = 0,
+        cgst = 0,
+        sgst = 0,
+        igst = 0,
+        adjust = 0,
+        note = ""
+    }) {
+        document.getElementById("gstTaxableDisplay").textContent = taxable.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("gstTotalDisplay").textContent = totalGST.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("gstGrandDisplay").textContent = grandTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("gstRateDisplay").textContent = effRate.toFixed(2) + "%";
+        document.getElementById("gstCGSTDisplay").textContent = cgst.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("gstSGSTDisplay").textContent = sgst.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("gstIGSTDisplay").textContent = igst.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("gstAdjustDisplay").textContent = adjust.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("gstNote").innerHTML = note;
+    }
+
+    function resetGSTDisplay() {
+        setGSTDisplay({
+            taxable: 0,
+            totalGST: 0,
+            grandTotal: 0,
+            effRate: 0,
+            cgst: 0,
+            sgst: 0,
+            igst: 0,
+            adjust: 0,
+            note: "Enter values on the left and click <strong>Calculate</strong> to see the GST breakdown."
+        });
+    }
+
+    function calculateSimpleGST() {
+        const amount = safeNumber("simpleAmount");
+        const rate = safeNumber("simpleRate");
+        const mode = document.getElementById("simpleMode").value;
+
+        if (amount <= 0 || rate < 0) {
+            resetGSTDisplay();
+            return;
+        }
+
+        let taxable, gstAmount, grandTotal;
+
+        if (mode === "exclusive") {
+            taxable = amount;
+            gstAmount = (amount * rate) / 100;
+            grandTotal = taxable + gstAmount;
+        } else {
+            grandTotal = amount;
+            taxable = grandTotal * (100 / (100 + rate));
+            gstAmount = grandTotal - taxable;
+        }
+
+        const halfRate = rate / 2;
+        const cgst = halfRate > 0 ? (taxable * halfRate / 100) : 0;
+        const sgst = halfRate > 0 ? (taxable * halfRate / 100) : 0;
+        const igst = rate > 0 && (cgst + sgst === 0) ? gstAmount : 0;
+
+        setGSTDisplay({
+            taxable,
+            totalGST: gstAmount,
+            grandTotal,
+            effRate: rate,
+            cgst: cgst,
+            sgst: sgst,
+            igst: igst,
+            adjust: 0,
+            note: mode === "exclusive"
+                ? "Mode: <strong>Exclusive</strong> — GST added on top of taxable value."
+                : "Mode: <strong>Inclusive</strong> — Amount already includes GST; taxable value is computed back."
+        });
+    }
+
+    function clearSimpleGST() {
+        document.getElementById("simpleAmount").value = "";
+        resetGSTDisplay();
+    }
+
+    function calculateAdvancedGST() {
+        const taxable = safeNumber("advTaxable");
+        const discount = safeNumber("advDiscount");
+        const other = safeNumber("advOther");
+        const cgstRate = safeNumber("advCGSTRate");
+        const sgstRate = safeNumber("advSGSTRate");
+        const igstRate = safeNumber("advIGSTRate");
+
+        const effectiveTaxable = Math.max(taxable - discount + other, 0);
+        document.getElementById("advEffectiveTaxable").value = effectiveTaxable.toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+        if (effectiveTaxable <= 0) {
+            resetGSTDisplay();
+            return;
+        }
+
+        const cgstAmt = (effectiveTaxable * cgstRate) / 100;
+        const sgstAmt = (effectiveTaxable * sgstRate) / 100;
+        const igstAmt = (effectiveTaxable * igstRate) / 100;
+
+        const totalGST = cgstAmt + sgstAmt + igstAmt;
+        const grandTotal = effectiveTaxable + totalGST;
+
+        const effRate = (totalGST / effectiveTaxable) * 100 || 0;
+        const adjust = other - discount;
+
+        setGSTDisplay({
+            taxable: effectiveTaxable,
+            totalGST,
+            grandTotal,
+            effRate,
+            cgst: cgstAmt,
+            sgst: sgstAmt,
+            igst: igstAmt,
+            adjust,
+            note: "Advanced Mode: GST calculated on <strong>Taxable - Discount + Other Charges</strong> with given CGST / SGST / IGST rates."
+        });
+    }
+
+    function clearAdvancedGST() {
+        ["advTaxable","advDiscount","advOther","advEffectiveTaxable",
+         "advCGSTRate","advSGSTRate","advIGSTRate"].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (id === "advCGSTRate") el.value = 9;
+            else if (id === "advSGSTRate") el.value = 9;
+            else if (id === "advIGSTRate") el.value = 0;
+            else el.value = "";
+        });
+        resetGSTDisplay();
+    }
+
+    // ========== EMI TOOL ==========
+    function calculateEMI() {
+        const P = safeNumber("emiAmount");
+        const annualRate = safeNumber("emiRate");
+        let n = safeNumber("emiTenure");
+        const type = document.getElementById("emiTenureType").value;
+
+        if (P <= 0 || annualRate <= 0 || n <= 0) {
+            document.getElementById("emiNote").textContent = "Please enter valid loan amount, rate and tenure.";
+            document.getElementById("emiMonthly").textContent = "₹0.00";
+            document.getElementById("emiTotalPayment").textContent = "₹0.00";
+            document.getElementById("emiTotalInterest").textContent = "₹0.00";
+            document.getElementById("emiMonths").textContent = "0";
+            return;
+        }
+
+        if (type === "years") {
+            n = n * 12;
+        }
+
+        const r = annualRate / 12 / 100;
+        const pow = Math.pow(1 + r, n);
+        const emi = P * r * pow / (pow - 1);
+
+        const totalPayment = emi * n;
+        const totalInterest = totalPayment - P;
+
+        document.getElementById("emiMonthly").textContent = "₹" + emi.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("emiTotalPayment").textContent = "₹" + totalPayment.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("emiTotalInterest").textContent = "₹" + totalInterest.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("emiMonths").textContent = n.toString();
+        document.getElementById("emiNote").textContent = "EMI calculated with monthly compounding on " + n + " months.";
+    }
+
+    function clearEMI() {
+        document.getElementById("emiAmount").value = "";
+        document.getElementById("emiRate").value = "";
+        document.getElementById("emiTenure").value = "";
+        document.getElementById("emiMonthly").textContent = "₹0.00";
+        document.getElementById("emiTotalPayment").textContent = "₹0.00";
+        document.getElementById("emiTotalInterest").textContent = "₹0.00";
+        document.getElementById("emiMonths").textContent = "0";
+        document.getElementById("emiNote").textContent = "Enter loan details on the left and click Calculate EMI.";
+    }
+
+    // ========== DISCOUNT TOOL ==========
+    function calculateDiscount() {
+        const original = safeNumber("discOriginal");
+        const percent = safeNumber("discPercent");
+
+        if (original <= 0 || percent < 0) {
+            document.getElementById("discOriginalOut").textContent = "₹0.00";
+            document.getElementById("discAmountOut").textContent = "₹0.00";
+            document.getElementById("discFinalOut").textContent = "₹0.00";
+            document.getElementById("discPercentOut").textContent = "0%";
+            document.getElementById("discNote").textContent = "Please enter valid original price and discount %.";
+            return;
+        }
+
+        const discAmount = original * percent / 100;
+        const finalPrice = original - discAmount;
+
+        document.getElementById("discOriginalOut").textContent = "₹" + original.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("discAmountOut").textContent = "₹" + discAmount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("discFinalOut").textContent = "₹" + finalPrice.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById("discPercentOut").textContent = percent.toFixed(2) + "%";
+        document.getElementById("discNote").textContent = "Customer saves ₹" + discAmount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ".";
+    }
+
+    function clearDiscount() {
+        document.getElementById("discOriginal").value = "";
+        document.getElementById("discPercent").value = "";
+        document.getElementById("discOriginalOut").textContent = "₹0.00";
+        document.getElementById("discAmountOut").textContent = "₹0.00";
+        document.getElementById("discFinalOut").textContent = "₹0.00";
+        document.getElementById("discPercentOut").textContent = "0%";
+        document.getElementById("discNote").textContent = "Enter price and discount %, then click Calculate Discount.";
+    }
+
+    // INIT
+    window.addEventListener("load", function () {
+        initIntegrityAndLicense();
+
+        addReceiptItemRow();
+        updateReceiptPreview();
+
+        addInvoiceItemRow();
+        updateInvoicePreview();
+
+        resetGSTDisplay();
+    });
+</script>
+</body>
+</html>
